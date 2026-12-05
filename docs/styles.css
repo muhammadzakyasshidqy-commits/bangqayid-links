@@ -70,7 +70,8 @@ h1 {
 
 .watch:hover { background: #ffebad; }
 figure { margin: 0; min-width: 0; }
-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+figure img, figure video { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+figure video { aspect-ratio: 16 / 9; background: #10121b; }
 figcaption { margin-top: .6rem; color: var(--muted); font-size: .82rem; }
 
 .destinations { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
