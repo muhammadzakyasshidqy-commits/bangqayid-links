@@ -1,0 +1,100 @@
+:root {
+  color-scheme: dark;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: #f6f2ff;
+  background: #171435;
+  --muted: #c8bfe0;
+  --line: #5b507e;
+  --panel: #27204b;
+  --highlight: #f6d884;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid #f6f2ff; outline-offset: 4px; }
+
+.shell {
+  max-width: 67rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 8vw, 6rem) clamp(1rem, 5vw, 3rem) 4rem;
+}
+
+h1 {
+  margin: 0 0 1.25rem;
+  font-family: "Arial Black", "Segoe UI", sans-serif;
+  font-size: clamp(2.45rem, 8.7vw, 6.4rem);
+  font-weight: 900;
+  letter-spacing: -.075em;
+  line-height: .96;
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-top: .25rem solid var(--highlight);
+  background: var(--panel);
+}
+
+.feature h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  letter-spacing: -.05em;
+  line-height: 1.02;
+}
+
+.feature p {
+  margin: .85rem 0 1.5rem;
+  max-width: 33ch;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.watch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3rem;
+  padding: .7rem 1rem;
+  background: var(--highlight);
+  color: #211a34;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.watch:hover { background: #ffebad; }
+figure { margin: 0; min-width: 0; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+figcaption { margin-top: .6rem; color: var(--muted); font-size: .82rem; }
+
+.destinations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.destinations a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: .25rem 1rem;
+  min-height: 5rem;
+  padding: 1rem clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--line);
+  border-top: 0;
+  text-decoration: none;
+}
+
+.destinations a + a { border-left: 0; }
+.destinations a:hover { background: var(--panel); }
+.destinations strong { font-size: 1.2rem; }
+.destination-note { grid-row: 2; color: var(--muted); font-size: .9rem; }
+.outbound { grid-area: 1 / 2 / 3; color: var(--highlight); }
+
+@media (max-width: 42rem) {
+  .feature, .destinations { grid-template-columns: minmax(0, 1fr); }
+  .watch { width: 100%; }
+  .destinations a + a { border-left: 1px solid var(--line); }
+}
